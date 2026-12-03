@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forum Warga Ampenan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: papan pengumuman warga di tepi pantai — hangat, jelas, praktis.
+   IDEA: papan duga (tide gauge) pelabuhan tua Ampenan: tinggi air = status rob hari ini.
+   PICTURE: pemandangan Selat Lombok senja, tiang dermaga tua, papan duga yang airnya naik sesuai status.
+   COLOUR: laut toska dalam (dominan), pasir hitam (pendukung), jingga senja (aksen).
+   TYPE: Archivo condensed untuk judul (seperti huruf papan nama pantai), Inter untuk isi. LAYOUT: nav, hero gambar+status, lalu pita per bagian. */
+:root{color-scheme:light dark;--bg:light-dark(#F5F2EC,#0B171C);--ink:light-dark(#14232B,#E6EDEF);--mut:light-dark(#4F5D63,#A9B8BD);--card:light-dark(#FFFFFF,#12252C);--line:light-dark(#DCD4C6,#25404A);--sea:light-dark(#0F5E6E,#5FB6C6);--seaBg:#0F5E6E;--sand:light-dark(#ECE5D8,#0F1F25);--acc:#C2441C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:80%;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{min-height:96px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.note{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--seaBg);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px)}
+.brand{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:22px;letter-spacing:.01em;margin-right:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:4px}
+.top nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+.top nav a:hover{background:rgba(255,255,255,.14)}
+@media(max-width:900px){.top{position:static}}
+</style>
+<header class="top"><div class="wrap">
+<span class="brand">Forum Warga Pesisir Ampenan</span>
+<nav aria-label="Bagian"><a href="#status">Status rob</a><a href="#gambaran">Gambaran</a><a href="#lapor">Lapor</a><a href="#agenda">Agenda</a><a href="#notulen">Notulen</a><a href="#kontak">Kontak</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--sand)}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:800;max-width:16ch}
+.hero .lead{font-size:17px;color:var(--mut);max-width:62ch;margin:14px 0 26px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.scene{border-radius:18px;overflow:hidden;background:#123f4c;min-height:320px;position:relative}
+.scene svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.stat .lvl{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:clamp(44px,6vw,64px);line-height:1}
+.stat .meta{font-size:14px;color:var(--mut)}
+.adm{border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:10px}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.scene{min-height:240px}}
+</style>
+<section class="band hero" id="status"><div class="wrap">
+<h1>Pantau rob bersama, bertindak lebih awal</h1>
+<p class="lead">Ruang warga, pedagang, dan kelurahan di pesisir Pantai Ampenan untuk berbagi status rob, melaporkan kejadian, dan mencatat keputusan forum secara terbuka.</p>
+<div class="hgrid">
+<div class="scene" aria-label="Ilustrasi papan duga air di dermaga tua Ampenan; tinggi air menunjukkan status rob saat ini" role="img">
+<svg viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B27A"/><stop offset=".55" stop-color="#F38B62"/><stop offset="1" stop-color="#C9624F"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B6F80"/><stop offset="1" stop-color="#0B3E4B"/></linearGradient>
+<linearGradient id="rise" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A8EA0" stop-opacity=".95"/><stop offset="1" stop-color="#0E4D5C"/></linearGradient>
+</defs>
+<rect width="640" height="380" fill="url(#sky)"/>
+<circle cx="200" cy="168" r="46" fill="#FFE2B8"/>
+<path d="M0 176 Q60 160 130 170 T260 168 T400 172 T520 166 T640 172 V200 H0Z" fill="#7A4B5A" opacity=".55"/>
+<rect y="188" width="640" height="192" fill="url(#sea)"/>
+<g fill="#FFD7A8" opacity=".55"><rect x="150" y="198" width="100" height="3" rx="1.5"/><rect x="170" y="210" width="62" height="3" rx="1.5"/><rect x="186" y="222" width="30" height="3" rx="1.5"/></g>
+<g fill="#2B2320"><rect x="300" y="196" width="8" height="40"/><rect x="330" y="196" width="8" height="44"/><rect x="360" y="196" width="9" height="50"/><rect x="394" y="196" width="10" height="56"/><rect x="432" y="196" width="11" height="64"/><rect x="290" y="192" width="160" height="6" opacity=".85"/></g>
+<rect id="water" x="0" y="290" width="640" height="90" fill="url(#rise)"/>
+<path id="crest" d="M0 290 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V300 H0Z" fill="#DFF3F5" opacity=".7"/>
+<path d="M0 352 Q160 336 320 350 T640 344 V380 H0Z" fill="#26201D"/>
+<g transform="translate(540 70)">
+<rect x="-6" y="-8" width="56" height="300" rx="6" fill="#F4EFE6"/>
+<rect x="0" y="0" width="44" height="66" fill="#B42318"/><rect x="0" y="66" width="44" height="66" fill="#E06A1B"/><rect x="0" y="132" width="44" height="66" fill="#E0A21B"/><rect x="0" y="198" width="44" height="80" fill="#0F766E"/>
+<g fill="#fff" font-family="Archivo,sans-serif" font-size="13" font-weight="700" text-anchor="middle"><text x="22" y="38">AWAS</text><text x="22" y="104">SIAGA</text><text x="22" y="170" fill="#14232B">WSPD</text><text x="22" y="242">NORMAL</text></g>
+<rect x="-14" y="278" width="72" height="12" fill="#2B2320"/>
+</g>
+<path id="mark" d="M520 290 l-14 -8 v16z" fill="#fff"/>
+</svg>
+</div>
+<div class="stat" aria-live="polite">
+<span class="note">Status pesisir saat ini</span>
+<span class="lvl" id="lvl">Memuat…</span>
+<p id="lvlDesc" style="margin:0"></p>
+<p id="lvlNote" style="margin:0;font-weight:500"></p>
+<span class="meta" id="lvlMeta"></span>
+<a class="note" href="https://maritim.bmkg.go.id/" style="color:var(--sea)">Cek prakiraan gelombang BMKG Maritim ↗</a>
+<form class="adm" id="fStatus" hidden>
+<strong>Mode pengurus: perbarui status</strong>
+<div><label for="sLvl">Tingkat</label><select id="sLvl"><option value="normal">Normal</option><option value="waspada">Waspada</option><option value="siaga">Siaga</option><option value="awas">Awas</option></select></div>
+<div><label for="sNote">Catatan untuk warga</label><input id="sNote" maxlength="200" placeholder="mis. Pasang tertinggi sekitar 18.00 WITA"></div>
+<button class="btn" type="submit">Simpan status</button>
+</form>
+</div>
+</div>
+</div></section>
+
+<style>
+.rmw{overflow-x:auto;margin-top:22px;padding-bottom:6px}
+.rm{display:grid;grid-template-columns:200px repeat(5,minmax(150px,1fr));gap:8px;min-width:980px}
+.rl{grid-column:1;padding:8px 4px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.rl strong{font-size:16px;line-height:1.25}.rl span{font-size:13px;color:var(--mut);line-height:1.35}
+.ry{background:#0B2E4A;color:#fff;border-radius:12px;padding:12px;text-align:center}
+.ry b{display:block;font-family:Archivo,sans-serif;font-stretch:80%;font-size:22px;line-height:1.1}.ry span{font-size:13px;color:#CFE3F2}
+.rb{border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:14px;line-height:1.35}
+.rb.p{background:#1D5F9A;color:#fff}.rb.l{background:#0F766E;color:#fff}.rb.b{background:#E3B341;color:#14232B}
+.ro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:14px;line-height:1.4}
+.rleg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14px}
+.rleg span{display:inline-flex;align-items:center;gap:8px}.rleg i{width:16px;height:16px;border-radius:4px;display:inline-block}
+</style>
+<section class="band" id="gambaran"><div class="wrap">
+<h2>Gambaran</h2>
+<p class="note" style="font-size:15px;max-width:66ch">Roadmap pengembangan pesisir Pantai Ampenan 2027–2031: program berjalan bertahap dan paralel, dari pemetaan risiko rob hingga kawasan yang aman dan dikelola mandiri oleh warga. Forum ini adalah langkah pertama di baris "Forum &amp; tata kelola".</p>
+<div class="rmw" tabindex="0" aria-label="Matriks roadmap 2027 sampai 2031, geser ke samping di layar kecil"><div class="rm">
+<div class="rl" style="grid-row:1"><strong>Program</strong><span>&amp; penanggung jawab</span></div>
+<div class="ry" style="grid-row:1;grid-column:2"><b>Tahun 1</b><span>2027 · Identifikasi &amp; penataan</span></div>
+<div class="ry" style="grid-row:1;grid-column:3"><b>Tahun 2</b><span>2028 · Infrastruktur</span></div>
+<div class="ry" style="grid-row:1;grid-column:4"><b>Tahun 3</b><span>2029 · Kesiapsiagaan</span></div>
+<div class="ry" style="grid-row:1;grid-column:5"><b>Tahun 4</b><span>2030 · Ekonomi &amp; wisata</span></div>
+<div class="ry" style="grid-row:1;grid-column:6"><b>Tahun 5</b><span>2031 · Evaluasi</span></div>
+<div class="rl" style="grid-row:2"><strong>Forum &amp; tata kelola</strong><span>Pemkot, kelurahan, forum warga</span></div>
+<div class="rb p" style="grid-row:2;grid-column:2/3">Bentuk forum warga, pedagang &amp; kelurahan</div>
+<div class="rb l" style="grid-row:2;grid-column:3/6">Forum rutin tiap bulan, notulen terbuka untuk warga</div>
+<div class="rb b" style="grid-row:2;grid-column:6/7">Serahkan pengelolaan ke forum &amp; Pokdarwis</div>
+<div class="rl" style="grid-row:3"><strong>Peringatan dini &amp; kesiapsiagaan</strong><span>BPBD, BMKG, kelurahan</span></div>
+<div class="rb p" style="grid-row:3;grid-column:2/3">Petakan titik rawan rob; info dini BMKG via WA &amp; masjid</div>
+<div class="rb l" style="grid-row:3;grid-column:3/5">Bentuk kelompok siaga bencana pesisir + simulasi rob</div>
+<div class="rb b" style="grid-row:3;grid-column:5/7">Simulasi rutin tiap musim gelombang tinggi</div>
+<div class="rl" style="grid-row:4"><strong>Infrastruktur pelindung pantai</strong><span>BWS Nusa Tenggara I, Dinas PUPR</span></div>
+<div class="rb p" style="grid-row:4;grid-column:2/3">Cek kondisi riprap, tanggul &amp; drainase</div>
+<div class="rb l" style="grid-row:4;grid-column:3/5">Bangun riprap/tanggul di titik yang belum terlindungi; perbaiki drainase</div>
+<div class="rb b" style="grid-row:4;grid-column:5/7">Pemeliharaan berkala</div>
+<div class="rl" style="grid-row:5"><strong>Lingkungan pesisir</strong><span>Dinas Lingkungan Hidup, warga</span></div>
+<div class="rb p" style="grid-row:5;grid-column:2/3">Petakan titik sampah &amp; saluran tersumbat</div>
+<div class="rb l" style="grid-row:5;grid-column:3/7">Gerakan bersih pesisir rutin &amp; pengelolaan sampah warga</div>
+<div class="rl" style="grid-row:6"><strong>Ekonomi pedagang</strong><span>Dinas Koperasi &amp; UKM, Dinas Perdagangan, lembaga keuangan</span></div>
+<div class="rb p" style="grid-row:6;grid-column:2/3">Data pedagang terdampak rob</div>
+<div class="rb l" style="grid-row:6;grid-column:4/5">Lapak tahan rob + modal adaptasi (koperasi/KUR)</div>
+<div class="rb l" style="grid-row:6;grid-column:5/6">Pelatihan usaha &amp; kuliner pesisir</div>
+<div class="rl" style="grid-row:7"><strong>Wisata &amp; promosi</strong><span>Dinas Pariwisata, Pokdarwis, pelaku usaha</span></div>
+<div class="rb p" style="grid-row:7;grid-column:2/3">Uji coba event akhir pekan</div>
+<div class="rb l" style="grid-row:7;grid-column:5/6">Promosi medsos, event Kota Tua, tata parkir &amp; zona dagang</div>
+<div class="rb b" style="grid-row:7;grid-column:6/7">Event rutin dikelola Pokdarwis</div>
+<div class="rl" style="grid-row:8"><strong>Pemantauan &amp; evaluasi</strong><span>Bappeda, akademisi</span></div>
+<div class="rb b" style="grid-row:8;grid-column:2/6">Pemantauan berkelanjutan: kejadian rob, pendapatan pedagang, jumlah kunjungan</div>
+<div class="rb b" style="grid-row:8;grid-column:6/7">Evaluasi menyeluruh &amp; rencana lanjutan</div>
+<div class="rl" style="grid-row:9"><strong>Hasil yang diharapkan</strong></div>
+<div class="ro" style="grid-row:9;grid-column:2">Forum terbentuk; data titik rawan &amp; pedagang tersedia</div>
+<div class="ro" style="grid-row:9;grid-column:3">Warga dapat info rob lebih awal; titik rawan mulai terlindungi</div>
+<div class="ro" style="grid-row:9;grid-column:4">Kelompok siaga aktif; kerugian dagangan saat rob berkurang</div>
+<div class="ro" style="grid-row:9;grid-column:5">Kunjungan merata sepanjang pekan; pendapatan lebih stabil</div>
+<div class="ro" style="grid-row:9;grid-column:6">Pesisir aman, tertata, dan dikelola mandiri</div>
+</div></div>
+<div class="rleg"><span><i style="background:#1D5F9A"></i>Persiapan &amp; penataan</span><span><i style="background:#0F766E"></i>Pelaksanaan &amp; penguatan</span><span><i style="background:#E3B341"></i>Berkelanjutan / evaluasi</span><span class="note">Di HP, geser tabel ke samping.</span></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.form{display:grid;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--seaBg);color:#fff;border-color:var(--seaBg)}
+.rep{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:6px}
+.rep:first-child{border-top:0}
+.rep .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rep h3{font-size:20px}
+.rep small{color:var(--mut);font-size:13px}
+.st-baru{background:#FBE3D6;color:#8A2E10}.st-ditangani{background:#FCEFC7;color:#6B4A00}.st-selesai{background:#D5ECE9;color:#0B4F49}
+.rep select{width:auto;min-height:40px;padding:6px 10px;font-size:15px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="lapor"><div class="wrap">
+<h2>Lapor kejadian di pesisir</h2>
+<p class="note" style="font-size:15px;max-width:62ch">Rob masuk rumah, ombak merusak fasilitas, saluran tersumbat sampah: catat di sini supaya pengurus forum dan kelurahan bisa menindaklanjuti.</p>
+<div class="two" style="margin-top:22px">
+<form class="panel form" id="fLapor">
+<div><label for="lJenis">Jenis kejadian</label><select id="lJenis" required><option>Banjir rob / genangan</option><option>Gelombang tinggi</option><option>Kerusakan fasilitas</option><option>Sampah / saluran tersumbat</option><option>Lainnya</option></select></div>
+<div><label for="lLok">Lokasi</label><input id="lLok" required maxlength="120" placeholder="mis. Gang Kampung Melayu, dekat warung Bu Suparti"></div>
+<div><label for="lKet">Keterangan</label><textarea id="lKet" required maxlength="600" placeholder="Apa yang terjadi, setinggi apa air, siapa yang terdampak"></textarea></div>
+<div><label for="lNama">Nama pelapor (boleh dikosongkan)</label><input id="lNama" maxlength="60"></div>
+<button class="btn" type="submit" id="lBtn">Kirim laporan</button>
+<p class="note" id="lMsg" role="status" style="margin:0"></p>
+</form>
+<div>
+<div class="chips" id="fil" role="group" aria-label="Saring laporan"></div>
+<div class="panel" id="repList"><p class="note">Memuat laporan…</p></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.agenda{display:grid;gap:0}
+.ag{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;padding:18px 0;border-top:1px solid var(--line);align-items:start}
+.ag .d{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:26px;line-height:1.05;color:var(--sea);white-space:nowrap}
+.ag .d span{display:block;font-size:16px;font-weight:600;color:var(--mut)}
+.ag h3{font-size:22px;margin-bottom:4px}
+.addbox{margin-top:16px}
+.addbox form{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.addbox .full{grid-column:1/-1}
+@media(max-width:600px){.ag{grid-template-columns:1fr;gap:6px}.addbox form{grid-template-columns:1fr}}
+</style>
+<section class="band" id="agenda" style="background:var(--sand)"><div class="wrap">
+<h2>Agenda forum</h2>
+<div class="agenda" id="agList" style="margin-top:18px"><p class="note">Memuat agenda…</p></div>
+<details class="addbox" id="agAdd" hidden><summary class="btn ghost" style="display:inline-flex;align-items:center">+ Tambah agenda</summary>
+<form id="fAg" class="panel" style="margin-top:12px">
+<div class="full"><label for="aJ">Kegiatan</label><input id="aJ" required maxlength="100"></div>
+<div><label for="aT">Tanggal</label><input id="aT" type="date" required></div>
+<div><label for="aW">Jam (WITA)</label><input id="aW" type="time"></div>
+<div class="full"><label for="aP">Tempat</label><input id="aP" maxlength="100"></div>
+<div class="full"><label for="aK">Keterangan</label><input id="aK" maxlength="200"></div>
+<button class="btn full" type="submit">Simpan agenda</button>
+</form></details>
+</div></section>
+
+<style>
+.nt{padding:20px 0;border-top:1px solid var(--line)}
+.nt h3{font-size:24px}
+.nt ul{margin:8px 0 0;padding-left:20px}
+</style>
+<section class="band" id="notulen"><div class="wrap">
+<h2>Notulen terbuka</h2>
+<p class="note" style="font-size:15px;max-width:62ch">Setiap rapat forum dicatat di sini supaya semua warga tahu apa yang diputuskan dan siapa yang mengerjakan.</p>
+<div id="ntList" style="margin-top:12px"><p class="note">Memuat notulen…</p></div>
+<details class="addbox" id="ntAdd" hidden><summary class="btn ghost" style="display:inline-flex;align-items:center">+ Tambah notulen</summary>
+<form id="fNt" class="panel" style="margin-top:12px">
+<div><label for="nJ">Judul rapat</label><input id="nJ" required maxlength="100"></div>
+<div><label for="nT">Tanggal</label><input id="nT" type="date" required></div>
+<div class="full"><label for="nR">Ringkasan pembahasan</label><textarea id="nR" required maxlength="1200"></textarea></div>
+<div class="full"><label for="nK">Keputusan (satu per baris)</label><textarea id="nK" maxlength="1200"></textarea></div>
+<button class="btn full" type="submit">Simpan notulen</button>
+</form></details>
+</div></section>
+
+<style>
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:18px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kc .num{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:34px;line-height:1.1;white-space:nowrap}
+.kc.em{background:#B42318;color:#fff;border-color:#B42318}
+footer{background:#14232B;color:#D3DDE0;font-size:14px}
+footer a{color:#9FD6E0}
+</style>
+<section class="band" id="kontak" style="background:var(--sand)"><div class="wrap">
+<h2>Kontak penting</h2>
+<div class="kgrid" id="kList">
+<div class="kc em"><div class="num">112</div><strong>Panggilan darurat nasional</strong><div style="font-size:14px">Gratis, 24 jam: banjir, kebakaran, kecelakaan.</div></div>
+</div>
+<details class="addbox" id="kAdd" hidden><summary class="btn ghost" style="display:inline-flex;align-items:center">+ Tambah kontak</summary>
+<form id="fK" class="panel" style="margin-top:12px">
+<div><label for="kN">Nama / instansi</label><input id="kN" required maxlength="80" placeholder="mis. BPBD Kota Mataram"></div>
+<div><label for="kM">Nomor</label><input id="kM" required maxlength="30" inputmode="tel"></div>
+<div class="full"><label for="kK">Keterangan</label><input id="kK" maxlength="120"></div>
+<button class="btn full" type="submit">Simpan kontak</button>
+</form></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p style="margin:0 0 6px"><strong>Forum Warga Pesisir Ampenan</strong> · bagian dari program "Forum &amp; tata kelola" dalam Roadmap Pengembangan Pantai Ampenan 2027–2031 (UAS Ekonomi Kelautan, Violia Rahmi Sabrina).</p>
+<p style="margin:0 0 12px" id="who">Data yang ditandai "contoh" hanya ilustrasi untuk prototipe.</p>
+<p class="note" style="color:#AFC0C5;margin:0 0 12px">Versi prototipe: laporan dan perubahan tersimpan di perangkat masing-masing (belum terhubung ke server bersama).</p>
+<button type="button" class="btn ghost" id="admBtn" style="color:#fff;border-color:#4A6470">Mode pengurus (demo)</button> <button type="button" class="btn ghost" id="rstBtn" style="color:#fff;border-color:#4A6470">Kembalikan data contoh</button>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LV={normal:{n:'Normal',c:'#0F766E',y:300,d:'Pasang biasa. Aktivitas pantai berjalan seperti biasa.'},
+waspada:{n:'Waspada',c:'#B7791F',y:262,d:'Air pasang lebih tinggi dari biasa. Amankan barang dagangan di tempat rendah.'},
+siaga:{n:'Siaga',c:'#D4561A',y:196,d:'Rob berpotensi masuk permukiman. Siapkan karung pasir, pindahkan barang berharga.'},
+awas:{n:'Awas',c:'#B42318',y:130,d:'Rob dan gelombang tinggi. Jauhi bibir pantai, ikuti arahan kelompok siaga.'}};
+
+const KEY='forumAmpenan.v1';
+const SEED={status:{now:{level:'waspada',catatan:'Contoh: pasang tinggi diperkirakan sore hari, amankan barang dagangan di lantai.',diperbarui:1796279000000}},
+laporan:{contoh1:{jenis:'Banjir rob / genangan',lokasi:'Permukiman dekat Jalan Pantai Ampenan',keterangan:'Air laut masuk ke gang saat pasang sore, genangan sekitar sebetis dan baru surut setelah magrib.',nama:'Warga (contoh)',waktu:1796190000000,status:'ditangani',contoh:true},
+contoh2:{jenis:'Sampah / saluran tersumbat',lokasi:'Saluran di sisi selatan pantai',keterangan:'Saluran tersumbat sampah plastik sehingga genangan rob lambat surut.',nama:'',waktu:1796100000000,status:'baru',contoh:true}},
+agenda:{contoh1:{judul:'Rapat perdana Forum Warga Pesisir',tanggal:'2027-01-09',jam:'16.00',tempat:'Balai warga Kampung Melayu Bangsal',ket:'Membentuk pengurus dan menyepakati aturan forum.',contoh:true},
+contoh2:{judul:'Kerja bakti bersih saluran pesisir',tanggal:'2027-01-17',jam:'07.00',tempat:'Sepanjang Jalan Pantai Ampenan',ket:'Bawa karung dan sarung tangan.',contoh:true},
+contoh3:{judul:'Pemetaan titik rawan rob bersama BPBD',tanggal:'2027-02-06',jam:'09.00',tempat:'Kantor kelurahan',ket:'Warga diminta membawa catatan lokasi yang sering tergenang.',contoh:true}},
+notulen:{contoh1:{judul:'Pertemuan persiapan forum',tanggal:'2026-12-20',ringkasan:'Warga, pedagang, dan perwakilan kelurahan membahas kebutuhan wadah bersama untuk menghadapi rob, terutama informasi pasang yang lebih cepat dan pendataan rumah serta lapak yang sering tergenang.',keputusan:['Forum warga dibentuk resmi pada rapat Januari 2027','Status rob dibagikan lewat website ini dan grup WA warga','Pendataan pedagang terdampak dimulai bulan depan'],contoh:true}},
+kontak:{}};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let ST;try{ST=JSON.parse(ls.get(KEY))}catch(e){}
+if(!ST)ST=JSON.parse(JSON.stringify(SEED));
+const LS=[];
+const save=()=>{ls.set(KEY,JSON.stringify(ST));LS.forEach(f=>f())};
+window.addEventListener('storage',e=>{if(e.key===KEY){try{ST=JSON.parse(e.newValue)||ST}catch(x){}LS.forEach(f=>f())}});
+const col=c=>(ST[c]=ST[c]||{});
+const snapDoc=(c,id)=>{const v=col(c)[id];return{id,exists:!!v,data:()=>v,metadata:{fromCache:false}}};
+const local={
+ doc(p){const [c,id]=p.split('/');return{
+  get:async()=>snapDoc(c,id),
+  set:async d=>{col(c)[id]=d;save()},
+  update:async d=>{if(!col(c)[id])throw{code:'invalid_argument'};Object.assign(col(c)[id],d);save()},
+  delete:async()=>{delete col(c)[id];save()},
+  onSnapshot(fn){const f=()=>fn(snapDoc(c,id));LS.push(f);f();return()=>LS.splice(LS.indexOf(f),1)}}},
+ collection(c){const q=(o,dir,lim)=>({
+  orderBy:(f,d)=>q(f,d||'asc',lim),limit:n=>q(o,dir,n),
+  add:async d=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);col(c)[id]=d;save();return{id}},
+  onSnapshot(fn){const f=()=>{let docs=Object.keys(col(c)).map(id=>({id,data:()=>col(c)[id]}));
+   if(o)docs.sort((a,b)=>{const x=a.data()[o],y=b.data()[o];return (x>y?1:x<y?-1:0)*(dir==='desc'?-1:1)});
+   if(lim)docs=docs.slice(0,lim);fn({docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}})};
+   LS.push(f);f();return()=>LS.splice(LS.indexOf(f),1)}});return q()}};
+const ADM=ls.get(KEY+'.admin')==='1';
+const localUser={canEdit:async()=>ADM};
+const S={db:null,admin:false,lap:[],ag:[],nt:[],kt:[],f:'Semua'};
+const JENIS=['Semua','Banjir rob / genangan','Gelombang tinggi','Kerusakan fasilitas','Sampah / saluran tersumbat','Lainnya'];
+const STS={baru:'Baru',ditangani:'Ditangani',selesai:'Selesai'};
+const fmtD=t=>{if(!t)return'';const [y,m,d]=String(t).split('-').map(Number);if(!y)return esc(t);return new Date(y,m-1,d).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const fmtT=ms=>ms?new Date(ms).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const contoh=x=>x.contoh?' <span class="tag" style="background:var(--line);color:var(--ink)">contoh</span>':'';
+
+function setLevel(k,note,ts){
+  const v=LV[k]||LV.normal;
+  const el=$('#lvl');el.textContent=v.n;el.style.color=v.c;
+  $('#lvlDesc').textContent=v.d;$('#lvlNote').textContent=note||'';
+  $('#lvlMeta').textContent=ts?'Diperbarui '+fmtT(ts):'';
+  const y=v.y;$('#water').setAttribute('y',y);$('#water').setAttribute('height',380-y);
+  $('#crest').setAttribute('transform','translate(0 '+(y-290)+')');$('#mark').setAttribute('transform','translate(0 '+(y-290)+')');
+  $('#sLvl').value=k in LV?k:'normal';
+}
+
+function renderFil(){
+  $('#fil').innerHTML=JENIS.map(j=>`<button type="button" class="chip" aria-pressed="${S.f===j}" data-j="${esc(j)}">${esc(j==='Semua'?'Semua':j.split(' /')[0])}</button>`).join('');
+}
+function renderLap(){
+  const xs=S.lap.filter(r=>S.f==='Semua'||r.jenis===S.f);
+  if(!xs.length){$('#repList').innerHTML='<p class="note">Belum ada laporan'+(S.f==='Semua'?'':' untuk jenis ini')+'. Laporan baru akan muncul di sini.</p>';return}
+  $('#repList').innerHTML=xs.map(r=>`<article class="rep">
+<div class="row"><span class="tag st-${esc(r.status||'baru')}">${esc(STS[r.status]||'Baru')}</span><small>${esc(fmtT(r.waktu))}</small>${contoh(r)}</div>
+<h3>${esc(r.jenis)} · ${esc(r.lokasi)}</h3>
+<p style="margin:0">${esc(r.keterangan)}</p>
+<small>Pelapor: ${esc(r.nama||'warga (tanpa nama)')}</small>
+${S.admin?`<div class="row"><label class="note" for="s-${esc(r.id)}" style="margin:0">Tindak lanjut</label><select id="s-${esc(r.id)}" data-st="${esc(r.id)}">${Object.keys(STS).map(k=>`<option value="${k}"${r.status===k?' selected':''}>${STS[k]}</option>`).join('')}</select><button type="button" class="btn ghost" data-del="laporan/${esc(r.id)}">Hapus</button></div>`:''}
+</article>`).join('');
+}
+function renderAg(){
+  if(!S.ag.length){$('#agList').innerHTML='<p class="note">Belum ada agenda terjadwal.</p>';return}
+  $('#agList').innerHTML=S.ag.map(a=>`<div class="ag"><div class="d">${esc(a.jam||'—')}<span>${esc(fmtD(a.tanggal))}</span></div>
+<div><h3>${esc(a.judul)}${contoh(a)}</h3><div>${esc(a.tempat||'')}</div><div class="note">${esc(a.ket||'')}</div></div>
+${S.admin?`<button type="button" class="btn ghost" data-del="agenda/${esc(a.id)}">Hapus</button>`:'<span></span>'}</div>`).join('');
+}
+function renderNt(){
+  if(!S.nt.length){$('#ntList').innerHTML='<p class="note">Belum ada notulen rapat.</p>';return}
+  $('#ntList').innerHTML=S.nt.map(n=>`<article class="nt"><small class="note">${esc(fmtD(n.tanggal))}</small><h3>${esc(n.judul)}${contoh(n)}</h3>
+<p style="margin:8px 0 0;max-width:70ch">${esc(n.ringkasan)}</p>
+${(n.keputusan||[]).length?`<strong style="display:block;margin-top:10px">Keputusan</strong><ul>${n.keputusan.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>`:''}
+${S.admin?`<button type="button" class="btn ghost" style="margin-top:10px" data-del="notulen/${esc(n.id)}">Hapus</button>`:''}</article>`).join('');
+}
+function renderKt(){
+  const base='<div class="kc em"><div class="num">112</div><strong>Panggilan darurat nasional</strong><div style="font-size:14px">Gratis, 24 jam: banjir, kebakaran, kecelakaan.</div></div>';
+  $('#kList').innerHTML=base+S.kt.map(k=>`<div class="kc"><div class="num">${esc(k.nomor)}</div><strong>${esc(k.nama)}</strong>${contoh(k)}<div class="note">${esc(k.ket||'')}</div>${S.admin?`<button type="button" class="btn ghost" style="margin-top:8px" data-del="kontak/${esc(k.id)}">Hapus</button>`:''}</div>`).join('');
+}
+const all=()=>{renderLap();renderAg();renderNt();renderKt()};
+
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('.chip');if(c){S.f=c.dataset.j;renderFil();renderLap();return}
+  const d=e.target.closest('[data-del]');
+  if(d&&S.db){
+    if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Yakin hapus?';setTimeout(()=>{if(d.isConnected){d.dataset.sure='';d.textContent='Hapus'}},4000);return}
+    d.disabled=true;try{await S.db.doc(d.dataset.del).delete()}catch(err){d.disabled=false;d.textContent='Gagal, coba lagi'}
+  }
+});
+document.addEventListener('change',async e=>{
+  const s=e.target.closest('[data-st]');if(!s||!S.db)return;
+  s.disabled=true;try{await S.db.doc('laporan/'+s.dataset.st).update({status:s.value})}catch(err){}s.disabled=false;
+});
+
+function bindForm(id,fn){
+  $(id).addEventListener('submit',async e=>{
+    e.preventDefault();if(!S.db)return;const b=e.target.querySelector('button[type=submit]');b.disabled=true;
+    try{await fn();e.target.reset();const dt=e.target.closest('details');if(dt)dt.open=false}catch(err){b.textContent='Gagal menyimpan, coba lagi'}
+    b.disabled=false;
+  });
+}
+
+async function start(){
+  renderFil();
+  const db=local,user=localUser;
+  if(!db){$('#lvl').textContent='—';$('#lvlDesc').textContent='Data forum belum bisa dimuat. Buka halaman ini lewat Claude dalam keadaan masuk akun.';$('#repList').innerHTML='<p class="note">Data belum bisa dimuat.</p>';$('#lBtn').disabled=true;return}
+  S.db=db;
+  S.admin=(await user?.canEdit())??false;
+  if(S.admin){['#fStatus','#agAdd','#ntAdd','#kAdd'].forEach(s=>$(s).hidden=false);$('#who').textContent='Kamu masuk sebagai pengurus: bisa mengubah status, menindaklanjuti laporan, dan menambah agenda, notulen, serta kontak. Data bertanda "contoh" hanya ilustrasi.'}
+  const timer=setTimeout(()=>{if($('#lvl').textContent==='Memuat…'){$('#lvl').textContent='—';$('#lvlDesc').textContent='Data belum terjangkau. Periksa koneksi; halaman akan terisi otomatis.'}},10000);
+  const err=()=>clearTimeout(timer);
+  db.doc('status/now').onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(timer);const v=s.exists?s.data():{};setLevel(v.level||'normal',v.catatan,v.diperbarui)},err);
+  const sub=(q,key,r)=>q.onSnapshot(s=>{S[key]=s.docs.map(d=>({id:d.id,...d.data()}));r()},err);
+  sub(db.collection('laporan').orderBy('waktu','desc').limit(200),'lap',renderLap);
+  sub(db.collection('agenda').orderBy('tanggal','asc'),'ag',renderAg);
+  sub(db.collection('notulen').orderBy('tanggal','desc'),'nt',renderNt);
+  sub(db.collection('kontak'),'kt',renderKt);
+  if(S.admin)all();
+}
+
+$('#fLapor').addEventListener('submit',async e=>{
+  e.preventDefault();if(!S.db)return;const b=$('#lBtn');b.disabled=true;$('#lMsg').textContent='Mengirim…';
+  try{await S.db.collection('laporan').add({jenis:$('#lJenis').value,lokasi:$('#lLok').value.trim(),keterangan:$('#lKet').value.trim(),nama:$('#lNama').value.trim(),waktu:Date.now(),status:'baru'});
+    e.target.reset();$('#lMsg').textContent='Terima kasih, laporan terkirim dan tampil di daftar.'}
+  catch(err){$('#lMsg').textContent=err&&err.code==='invalid_argument'?'Akunmu hanya bisa membaca. Minta pengurus mengundangmu sebagai Kontributor.':'Laporan belum terkirim, coba lagi sebentar.'}
+  b.disabled=false;
+});
+bindForm('#fStatus',()=>S.db.doc('status/now').set({level:$('#sLvl').value,catatan:$('#sNote').value.trim(),diperbarui:Date.now()}));
+bindForm('#fAg',()=>S.db.collection('agenda').add({judul:$('#aJ').value.trim(),tanggal:$('#aT').value,jam:$('#aW').value.replace(':','.'),tempat:$('#aP').value.trim(),ket:$('#aK').value.trim()}));
+bindForm('#fNt',()=>S.db.collection('notulen').add({judul:$('#nJ').value.trim(),tanggal:$('#nT').value,ringkasan:$('#nR').value.trim(),keputusan:$('#nK').value.split('\n').map(x=>x.trim()).filter(Boolean)}));
+bindForm('#fK',()=>S.db.collection('kontak').add({nama:$('#kN').value.trim(),nomor:$('#kM').value.trim(),ket:$('#kK').value.trim()}));
+
+$('#admBtn').textContent=ADM?'Keluar dari mode pengurus':'Mode pengurus (demo)';
+$('#admBtn').addEventListener('click',()=>{ls.set(KEY+'.admin',ADM?'0':'1');location.reload()});
+$('#rstBtn').addEventListener('click',e=>{const b=e.target;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Yakin? Semua laporan baru akan hilang';return}ST=JSON.parse(JSON.stringify(SEED));save();b.dataset.sure='';b.textContent='Kembalikan data contoh'});
+start();
+}
+</script>
+</body>
+</html>
